@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন আলভিরা ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+            --text-color: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ভাসমান ইমোজি (হার্ট + কেক) */
+        .bg-floating-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -10%;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* মেইন কার্ড */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(5px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15);
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid #fff;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ছবি বসানোর জায়গা */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            background-color: #ffe0e6;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid var(--primary-color);
+            padding: 3px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+
+        .date {
+            font-size: 1rem;
+            color: #888;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* কাউন্টডাউন টাইমার */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            color: #555;
+        }
+        .time-box {
+            background: #fff;
+            border: 1px solid #ffc1e3;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .letter {
+            text-align: justify;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 30px;
+            background: #fffafa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        .magic-btn {
+            background: linear-gradient(45deg, #ff6b6b, #e91e63);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+            margin-top: 10px;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-floating-container" id="floating-container"></div>
+
+    <div class="card">
+        <img src="pic.jpg" alt="Alvira" class="profile-img">
+        
+        <h1>শুভ জন্মদিন আলভিরা 🎂</h1>
+        <div class="date">২৫শে মার্চ ২০২৬</div>
+
+        <div id="countdown">
+            <span class="time-box" id="days">00 দিন</span>
+            <span class="time-box" id="hours">00 ঘণ্টা</span>
+            <span class="time-box" id="minutes">00 মিনিট</span>
+        </div>
+        
+        <div class="letter">
+            <p style="margin-bottom: 15px;"><strong>আলভিরা আমার জাদুমণি</strong></p>
+            
+            <p style="margin-bottom: 10px;">আজকের এই দিনটা আমার কাছে কতটা স্পেশাল সেটা হয়তো লিখে বা বলে বুঝাতে পারব না।</p>
+            
+            <p style="margin-bottom: 10px;">আমি জানি পরিস্থিতি আজ আমাদের কিছুটা দূরে রাখছে… হয়তো আমরা দুজন দুই জায়গায় আছি কিন্তু বিশ্বাস করো এই দূরত্ব তোমাকে আমার মন থেকে এক ফোটাও দূরে সরাতে পারে নাই। উলটা এই সময়টাতে আমি আরও গভীরভাবে অনুভব করেছি যে তোমাকে আমি কতটা ভালোবাসি।</p>
+            
+            <p style="margin-bottom: 10px;">সত্যি বলতে তোমাকে ছাড়া আমার লাইফটা কেমন জানি লাগে, একটা অদ্ভুত শূন্যতা সবসময় কাজ করে। আমি একদম আমার মনের অন্তঃস্থল থেকে আমার সবটুকু দিয়ে শুধু তোমাকেই চাই।</p>
+            
+            <p style="margin-bottom: 10px;">আল্লাহ চাইলে ইনশাআল্লাহ খুব তাড়াতাড়ি আমাদের এক করবেন সেই দিনটার আশায় আমি আজও বসে আছি। আমাদের এই ভালোবাসা আর বন্ধন সারাজীবনের।</p>
+            
+            <p style="margin-bottom: 10px;">নিজের খুব খুব যত্ন নিও জান আমার, কারণ আমার পুরো পৃথিবীটা কিন্তু তোমাকে ঘিরেই। তুমি ভালো থাকলেই আমার মনে শান্তি লাগে। আমার হৃদয়ের সবটুকু ভালোবাসা, আর সবটুকু আবেগ দিয়ে তোমাকে জড়িয়ে রাখলাম। খুব ভালোবাসি তোমাকে, আমার কলিজা। দোয়া করি আজকের এই শুভ দিনটা তোমার জন্য আনন্দের হোক…</p>
+
+            <div class="signature">
+                <br>
+                আছিই তোমারই — আদিব
+            </div>
+        </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // ১. ব্যাকগ্রাউন্ডে ভাসমান হার্ট ও কেক তৈরি করা
+        const floatingContainer = document.getElementById('floating-container');
+        const icons = ['❤️', '❤️', '🎂', '🍰', '❤️']; // হার্ট বেশি থাকবে, মাঝে মাঝে কেক
+
+        function createFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            
+            // র‍্যান্ডম আইকন সিলেক্ট করা
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            item.innerHTML = randomIcon;
+
+            // র‍্যান্ডম পজিশন ও সাইজ
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = Math.random() * 5 + 8 + 's'; // ৮ থেকে ১৩ সেকেন্ড সময় নিবে উপরে উঠতে
+            item.style.fontSize = Math.random() * 20 + 15 + 'px'; // ১৫ থেকে ৩৫ পিক্সেল সাইজ
+            
+            floatingContainer.appendChild(item);
+            
+            // মেমোরি ক্লিন করার জন্য রিমুভ করা
+            setTimeout(() => {
+                item.remove();
+            }, 13000);
+        }
+
+        // প্রতি ৩০০ মিলিসেকেন্ড পর পর একটা করে আইকন তৈরি হবে
+        setInterval(createFloatingItem, 300);
+
+        // ২. কাউন্টডাউন টাইমার (২৫ মার্চ ২০২৬)
+        const birthdayDate = new Date("March 25, 2026 00:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = birthdayDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerText = days + " দিন";
+            document.getElementById("hours").innerText = hours + " ঘণ্টা";
+            document.getElementById("minutes").innerText = minutes + " মিনিট";
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "🎂 শুভ জন্মদিন! 🎂";
+                document.getElementById("countdown").style.fontSize = "1.5rem";
+                document.getElementById("countdown").style.color = "#e91e63";
+            }
+        }, 1000);
+
+        // ৩. গিফট বাটন ক্লিক কনফেটি
+        function celebrate() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
